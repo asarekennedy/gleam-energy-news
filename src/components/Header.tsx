@@ -1,33 +1,37 @@
 import { Bell, Search, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { useNavigate } from "react-router-dom";
+import logo from "@/assets/seahorse-logo.png";
 
 const Header = () => {
+  const navigate = useNavigate();
+  
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center justify-between">
         <div className="flex items-center gap-8">
-          <a href="/" className="flex items-center gap-2">
-            <div className="h-8 w-8 rounded-lg bg-gradient-hero" />
-            <span className="text-xl font-bold text-primary">EnergyPulse</span>
+          <a href="/" className="flex items-center gap-3">
+            <img src={logo} alt="Seahorse Energy" className="h-10 w-auto" />
+            <span className="text-xl font-bold text-foreground">Seahorse Energy</span>
           </a>
           
           <nav className="hidden md:flex items-center gap-6">
-            <a href="#" className="text-sm font-medium text-foreground hover:text-primary transition-colors">
+            <button onClick={() => navigate("/")} className="text-sm font-medium text-foreground hover:text-primary transition-colors">
               Home
-            </a>
-            <a href="#" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
+            </button>
+            <button onClick={() => navigate("/oil-gas")} className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
               Oil & Gas
-            </a>
-            <a href="#" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
+            </button>
+            <button onClick={() => navigate("/renewables")} className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
               Renewables
-            </a>
-            <a href="#" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
+            </button>
+            <button onClick={() => navigate("/decarbonization")} className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
               Decarbonization
-            </a>
-            <a href="#" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
-              Market Data
-            </a>
+            </button>
+            <button onClick={() => navigate("/reports")} className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
+              Reports
+            </button>
           </nav>
         </div>
 

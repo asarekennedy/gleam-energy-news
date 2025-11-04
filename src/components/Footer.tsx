@@ -1,14 +1,18 @@
 import { Linkedin, Twitter, Youtube } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import logo from "@/assets/seahorse-logo.png";
 
 const Footer = () => {
+  const navigate = useNavigate();
+  
   return (
     <footer className="bg-primary text-primary-foreground">
       <div className="container py-12 md:py-16">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           <div>
-            <div className="flex items-center gap-2 mb-4">
-              <div className="h-8 w-8 rounded-lg bg-accent" />
-              <span className="text-xl font-bold">EnergyPulse</span>
+            <div className="flex items-center gap-3 mb-4">
+              <img src={logo} alt="Seahorse Energy" className="h-8 w-auto brightness-0 invert" />
+              <span className="text-xl font-bold">Seahorse Energy</span>
             </div>
             <p className="text-primary-foreground/80 text-sm">
               Your trusted source for energy sector news, insights, and analysis.
@@ -18,10 +22,10 @@ const Footer = () => {
           <div>
             <h3 className="font-semibold mb-4">Categories</h3>
             <ul className="space-y-2 text-sm text-primary-foreground/80">
-              <li><a href="#" className="hover:text-accent transition-colors">Oil & Gas</a></li>
-              <li><a href="#" className="hover:text-accent transition-colors">Renewables</a></li>
-              <li><a href="#" className="hover:text-accent transition-colors">Decarbonization</a></li>
-              <li><a href="#" className="hover:text-accent transition-colors">Market Data</a></li>
+              <li><button onClick={() => navigate("/oil-gas")} className="hover:text-accent transition-colors">Oil & Gas</button></li>
+              <li><button onClick={() => navigate("/renewables")} className="hover:text-accent transition-colors">Renewables</button></li>
+              <li><button onClick={() => navigate("/decarbonization")} className="hover:text-accent transition-colors">Decarbonization</button></li>
+              <li><button onClick={() => navigate("/reports")} className="hover:text-accent transition-colors">Reports</button></li>
             </ul>
           </div>
 
@@ -52,7 +56,7 @@ const Footer = () => {
         </div>
 
         <div className="border-t border-primary-foreground/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-primary-foreground/70">
-          <p>© 2024 EnergyPulse. All rights reserved.</p>
+          <p>© 2024 Seahorse Energy. All rights reserved.</p>
           <div className="flex gap-6">
             <a href="#" className="hover:text-accent transition-colors">Privacy Policy</a>
             <a href="#" className="hover:text-accent transition-colors">Terms of Service</a>
